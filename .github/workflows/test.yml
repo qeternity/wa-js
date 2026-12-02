@@ -23,9 +23,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.14.0
 
       - name: Get npm cache directory
         id: npm-cache
@@ -51,6 +51,9 @@ jobs:
 
       - name: Test unread action version compatibility
         run: npx playwright test tests/chat-mark-is-unread.unit.spec.ts --project tests
+
+      - name: Test pin message version compatibility
+        run: npx playwright test tests/chat-pin-msg.unit.spec.ts --project tests
 
       - name: Test newsletter action and job contracts
         run: npx playwright test tests/newsletter-send.unit.spec.ts tests/chat-find-newsletter.unit.spec.ts --project tests
@@ -216,9 +219,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.14.0
 
       - name: Get npm cache directory
         id: npm-cache
