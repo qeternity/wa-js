@@ -43,6 +43,9 @@ jobs:
       - name: Install Dependencies
         run: npm ci || npm install
 
+      - name: Test native composer and programmatic link previews
+        run: npm run test:link-preview
+
       - name: Test media upload patch
         run: npx playwright test tests/media-upload-patch.unit.spec.ts --project tests
 
@@ -58,11 +61,26 @@ jobs:
       - name: Test newsletter action and job contracts
         run: npx playwright test tests/newsletter-send.unit.spec.ts tests/chat-find-newsletter.unit.spec.ts --project tests
 
+      - name: Test product message sending
+        run: npx playwright test tests/chat-send-product-message.unit.spec.ts --project tests
+
+      - name: Test newsletter actions with a Wid id
+        run: npx playwright test tests/newsletter-wid-id.unit.spec.ts --project tests
+
+      - name: Test username validation with a non-string value
+        run: npx playwright test tests/username-input-type.unit.spec.ts --project tests
+
       - name: Test number lookup for aliases resolved to a LID
         run: npx playwright test tests/contact-query-wid-exists.unit.spec.ts --project tests
 
       - name: Test history reads without notification replay
         run: npx playwright test tests/chat-get-messages-history.unit.spec.ts --project tests
+
+      - name: Test futureproof placeholder messages are not re-emitted
+        run: npx playwright test tests/chat-futureproof-placeholder.unit.spec.ts --project tests
+
+      - name: Test catalog collection actions
+        run: npx playwright test tests/catalog-collection-actions.unit.spec.ts --project tests
 
       - name: Test loader miss recovery
         run: npx playwright test tests/loader-negative-cache.unit.spec.ts --project tests
@@ -72,6 +90,9 @@ jobs:
 
       - name: Test native attachment UI preload isolation
         run: npx playwright test tests/loader-media-preload.unit.spec.ts --project tests
+
+      - name: Test membership request failures keep the original error
+        run: npx playwright test tests/membership-request-error-cause.unit.spec.ts --project tests
 
       - name: Test native flow buttons, payments and carousels
         run: >-
@@ -86,8 +107,12 @@ jobs:
           tests/send-pix-key-message.unit.spec.ts
           --project tests
 
-      - name: Test lazy bundle retry
-        run: npx playwright test tests/loader-lazy-retry.unit.spec.ts --project tests
+      - name: Test loader startup and lazy bundle retry
+        run: >-
+          npx playwright test
+          tests/loader-lazy-retry.unit.spec.ts
+          tests/loader-startup-timers.unit.spec.ts
+          --project tests
 
       - name: Test interaction resource lifecycle and LID compatibility
         run: >-
@@ -148,6 +173,9 @@ jobs:
 
       - name: Test community participant lazy loading
         run: npx playwright test tests/loader-community-participants.unit.spec.ts --project tests
+
+      - name: Test community subgroup lookup
+        run: npx playwright test tests/community-subgroups.unit.spec.ts --project tests
 
       - name: Test list mutations
         run: npx playwright test tests/lists-mutations.unit.spec.ts --project tests
